@@ -4,36 +4,38 @@
 - daemon to monitor the bus that wil:
    - store all raw messages in mysql
    - store all processed information in perl
-- web based service for getting the data in json format and controlling the modules
+- web based service to query the velbus modules and send commands to the velbus modules
+- auto generate an openHAB items file
 
 ## What works / features:
-- trigger a scan on the bus
+- trigger a scan on the bus via commands.pl
 - discover the modules on the bus caused by a scan
-- get a status of the modules and channels, get name of the channels
-- put date & time on the bus (handy to sync the clock in case of a power failure and daylight saving time)
-- process all messages on the bus
+- get a status of the modules and channels, get the name of the channels
 - get status of relays, temperature sensors, dimmers, shutters
+- put date & time on the bus (handy to sync the clock in case of a power failure or daylight saving time)
+- process all messages on the bus and push the changes to openHAB
+   - TODO: make list of what's pushed to openHAB
 - control relays, dimmers shutters
 - control heater mode or desired temperature
-- webservice for integration with openHAB or an other software
-- generate velbus file for openHAB
-- auto process the velbus protocol file and extract the needed information
+- webservice for integration with openHAB or other software
+- generate velbus items file for openHAB
+- auto process the velbus protocol files and extract the needed information
 
 ## TODO:
-- upload protocol files + pdf2txt.pl
 - document config files
-- list modules + what's working
-- XML output
+- list velbus modules + what's working
+- XML output (currently only json)
 - list needed perl modules
 - mysql database export
 - installation script (needed for library include path)
 - openHAB sitemap examples
-- process counter values
+- process energy counter
 - merge information from http://www.docum.org/drupal/content/velbus-software
 - install instructions
 - logging
 
 ## DONE
+- upload protocol files + pdf2txt.pl
 - can https://github.com/openhab/openhab/wiki/MQTT-Binding be used so the logger can push changes?
    - not needed: solved by using the openHAB REST API
 
@@ -45,13 +47,16 @@ The third part of the name of the second blind channel is not correct, it return
 ## logger.pl
 This is the basic daemon that should be running all the time.
 I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
+It monitors the bus and uses the REST API of openHAB to push detected changes to openHAB.
 
 ## commands.pl
 This is can be used to send commands to the bus.
 I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
+Use option -o to see a list of available options.
 
 ## pdf2txt.pl
 This script reads the velbus protocol pdf files and extract all the information regarding the available commands.
+The result is used by logger.pl to process the velbus messages.
 
 # Requirements: what do I need?
 - linux server
