@@ -8,7 +8,7 @@ For 2 channel blind module VMB2BLE, I found a bug where the last part of the nam
 ## 1-2-4 touch and OLED
 * 1E VMBGP1: 1 touch 
 * 1F VMBGP2: 2 touch 
-* 20 VMBGP4: 4 touch (tested)
+* 20 VMBGP4: 4 touch (**tested**)
 * 28 VMBGPOD: Touch panel with Oled display (**tested**)
 
 I recommended to configure the modules so they broadcast the temperature every minute.
