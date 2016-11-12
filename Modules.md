@@ -12,6 +12,9 @@ For 2 channel blind module VMB2BLE, I found a bug where the last part of the nam
 * 28 VMBGPOD: Touch panel with Oled display (**tested**)
 
 I recommended to configure the modules so they broadcast the temperature every minute.
+This broadcast will be picked up by velserver.
+
+The type of the VMBGPOD module is 21 according to the protocol files. But my module is reporting type 28. So I think the protocol file is wrong. 
 
 What works:
 * query and set the heater mode
