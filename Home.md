@@ -28,6 +28,8 @@
 - auto process the velbus protocol files and extract the needed information
 
 ## TODO:
+- auto Counter / Button selection for VMB7IN
+- document openHAB graphs and other 'nice to know'
 - document config files
 - list velbus modules + what's working
 - XML output (currently only json)
