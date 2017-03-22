@@ -18,6 +18,13 @@ I recently installed velserver on a new PI and these are the steps I did:
 >     apt-get clean
 
 # OpenHAB
+## Java
+From https://blog.benjamin-cabe.com/2016/04/05/installing-the-zulu-open-source-java-virtual-machine-on-raspberry-pi:
+>     mkdir /usr/local/zulu
+>     tar xvzf ezdk-1.8.0_112-8.19.0.31-eval-linux_aarch32hf.tar.gz -C /usr/local/zulu/
+>     update-alternatives --install /usr/bin/java java /usr/local/zulu/bin/java 100
+>     update-alternatives --config java
+
 ## Installation
 From http://docs.openhab.org/installation/linux.html#package-repository-installation:
 
@@ -65,7 +72,7 @@ Use the appropriate settings for you environment.
 >     a2enmod cgi
 >     service apache2 restart
 
-## velserver
+## velserv
 * compile velserv if needed
 * TODO: start script
 >     cd /home/velbus/velserver/src
