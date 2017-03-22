@@ -19,7 +19,7 @@ I recently installed velserver on a new PI and these are the steps I did:
 
 ## OpenHAB
 ### Installation
-http://docs.openhab.org/installation/linux.html#package-repository-installation
+From http://docs.openhab.org/installation/linux.html#package-repository-installation:
 
 >     wget -qO - 'https://bintray.com/user/downloadSubjectPublicKey?username=openhab' | sudo apt-key add -
 >     echo 'deb http://dl.bintray.com/openhab/apt-repo2 stable main' | sudo tee /etc/apt/sources.list.d/openhab2.list
@@ -30,9 +30,10 @@ http://docs.openhab.org/installation/linux.html#package-repository-installation
 
 ### Configuration
 * Config file: `/etc/openhab2/addons.cfg`
+
 I want astro binding for sunrise and sunset and I have a Nest protect.
 I want mysql persistent for graphs.
-We need http binding for velserver and jsonpath transformation.
+We need http binding and jsonpath transformation for velserver.
 
 >     binding = astro,http1,nest1
 >     persistence = mysql
@@ -49,8 +50,26 @@ Use the appropriate settings for you environment.
 ### General
 * I assume velserver will be installed in /home/velbus
 * Go to /home/velbus and pull the git repository:
+>     mkdir /home/velbus
 >     cd /home/velbus
 >     git pull https://github.com/StefCoene/velserver
+* Make the openHAB items file and make sure we can update it from the website (TODO: better security):
+>     touch /etc/openhab2/items/velbus.items
+>     chown www-data: /etc/openhab2/items/velbus.items
+* Install apache2 ad some extra modules we need:
+>     apt-get install libdbi-perl libhttp-message-perl libwww-perl libdbd-mysql-perl libjson-perl
+>     apt-get install apache2
+* Configure apache:
+>     ln -s /home/velbus/velserver/etc/apache-velserver.conf /etc/apache2/sites-enabled/001-apache-velserver.conf
+>     apt-get install apache2 libcgi-session-perl
+>     a2enmod cgi
+>     service apache2 restart
+
+### velserver
+* compile velserv if needed
+* TODO: start script
+>     cd /home/velbus/velserver/src
+>     gcc -o velserv velserv.c -lpthread
 
 ### crontab
 * You can add this entry to your crontab for time sync:
