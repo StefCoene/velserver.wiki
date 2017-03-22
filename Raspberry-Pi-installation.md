@@ -1,7 +1,7 @@
-# Raspberry Pi installation
+
 I recently installed velserver on a new PI and these are the steps I did:
 
-## General
+# General
 * give your PI a fixed IP address in config file `/etc/dhcpcd.conf`:
 >     # Custom static IP address for eth0.
 >     interface eth0
@@ -17,8 +17,8 @@ I recently installed velserver on a new PI and these are the steps I did:
 >     apt-get install nmon screen vim 
 >     apt-get clean
 
-## OpenHAB
-### Installation
+# OpenHAB
+## Installation
 From http://docs.openhab.org/installation/linux.html#package-repository-installation:
 
 >     wget -qO - 'https://bintray.com/user/downloadSubjectPublicKey?username=openhab' | sudo apt-key add -
@@ -28,7 +28,7 @@ From http://docs.openhab.org/installation/linux.html#package-repository-installa
 >     /bin/systemctl daemon-reload
 >     /bin/systemctl enable openhab2.service
 
-### Configuration
+## Configuration
 * Config file: `/etc/openhab2/addons.cfg`
 
 I want astro binding for sunrise and sunset and I have a Nest protect.
@@ -46,8 +46,8 @@ Use the appropriate settings for you environment.
 >     password=openhab
 >     reconnectCnt=10
 
-## velserver
-### General
+# velserver
+## General
 * I assume velserver will be installed in /home/velbus
 * Go to /home/velbus and pull the git repository:
 >     mkdir /home/velbus
@@ -65,12 +65,12 @@ Use the appropriate settings for you environment.
 >     a2enmod cgi
 >     service apache2 restart
 
-### velserver
+## velserver
 * compile velserv if needed
 * TODO: start script
 >     cd /home/velbus/velserver/src
 >     gcc -o velserv velserv.c -lpthread
 
-### crontab
+## crontab
 * You can add this entry to your crontab for time sync:
 >     0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
