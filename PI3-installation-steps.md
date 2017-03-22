@@ -29,11 +29,29 @@ http://docs.openhab.org/installation/linux.html#package-repository-installation
 >     /bin/systemctl enable openhab2.service
 
 ### Configuration
-Config file: `/etc/openhab2/addons.cfg`
->     binding = astro,http1,nest1
->     persistence = mysql,rrd4j
->     transformation = jsonpath
->     misc = openhabcloud
+* Config file: `/etc/openhab2/addons.cfg`
+I want astro binding for sunrise and sunset and I have a Nest protect.
+I want mysql persistent for graphs.
+We need http binding for velserver and jsonpath transformation.
 
-/etc/openhab2/services/mysql.cfg
+>     binding = astro,http1,nest1
+>     persistence = mysql
+>     transformation = jsonpath
+
+* Config file: `/etc/openhab2/services/mysql.cfg`
+Use the appropriate settings for you environment.
+>     url=jdbc:mysql://mysql:3306/openhab
+>     user=openhab
+>     password=openhab
+>     reconnectCnt=10
+
 ## velserver
+### General
+* I assume velserver will be installed in /home/velbus
+* Go to /home/velbus and pull the git repository:
+>     cd /home/velbus
+>     git pull https://github.com/StefCoene/velserver
+
+### crontab
+* You can add this entry to your crontab for time sync:
+>     0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
