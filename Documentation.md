@@ -15,6 +15,17 @@ The date option can be used to put the current date and time on the bus. I recom
 Example crontab entry:
 >     0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
 
+### commands.pl -o scan
+This will trigger a scan by sending a scan message to each possible address
+
+### commands.pl -o staus
+This will get the status of all found modules. It will try to detect module and channel names.
+
+For the VMB7IN module, it will query the counter setting and configure the 4 first channels as either counter or button
+
+### commands.pl -o openHAB
+This will update the openHAB items file.
+
 ## Command `pdf2txt.pl`
 This script reads the velbus protocol pdf files and extract all the information regarding the available commands.
 The result is used by logger.pl to process the velbus messages.
