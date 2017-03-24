@@ -53,6 +53,18 @@ Use the appropriate settings for you environment.
 >     password=openhab
 >     reconnectCnt=10
 
+* Config file: `/etc/openhab2/items/velbus_group.items`
+These groups are also defined in the config file of velserver and are used to group the items.
+>     Group G_DIMMERS_ALL <slider>
+>     Group G_TEMPERATURE_ALL <temperature>
+>     Group G_HEATER_ALL <temperature>
+>     Group G_BUTTON_ALL
+>     Group G_RELAY_ALL
+>     Group G_BLINDS_ALL "Blinds" <rollershutter>
+>     Group G_COUNTER_ALL
+>     Group G_COUNTERCURRENT_ALL
+>     Group G_ALL
+
 # velserver
 ## General
 * I assume velserver will be installed in /home/velbus
@@ -72,8 +84,45 @@ Use the appropriate settings for you environment.
 >     a2enmod cgi
 >     service apache2 restart
 
+## config files
+* Config file `mysql.cfg`
+I have a mysql server running on an other hosts (alias mysql):
+>     host = mysql
+>     name = velbus
+>     user = velbus
+>     pass = velbus
+
+* Config file `openHAB.cfg`
+# openHAB webservice REST API URl
+>     REST_URL = http://openhab:8080/rest/items
+>     
+>     # URL used by openHAB
+>     # No '"' !
+>     BASE_URL = http://velserver/velserver/service.pl
+>     
+>     # openHAB items file that will populated with Velbus devices
+>     # Make sure that the user that runs the website can write to this file
+>     ITEM_FILE = /etc/openhab2/items/velbus.items
+>     
+>     # Group definitions
+>     # GROUP_<openHAB group> = <list of Velbus devices/channels>
+>     GROUP_G_DIMMERS_ALL     = %^Dimmer.+
+>     GROUP_G_BLINDS_ALL      = %^Blind.+
+>     GROUP_G_TEMPERATURE_ALL = %^Temperature.+
+>     GROUP_G_HEATER_ALL      = %^Heater.+
+>     GROUP_G_RELAY_ALL       = %^Relay.+
+>     GROUP_G_COUNTER_ALL     = %^Counter.+ %^Divider.+
+>     GROUP_G_COUNTERCURRENT_ALL     = %^CounterCurrent.+
+>     GROUP_G_BUTTON_ALL      = %^Button.+
+>     GROUP_G_ALL = %.
+
+* Config file `velbus.cfg`
+>     install_directory = /home/velbus/velserver
+>     host = velserver
+>     port = 3788
+
 ## velserv
-* compile velserv if needed
+* compile velserv
 * TODO: start script
 >     cd /home/velbus/velserver/src
 >     gcc -o velserv velserv.c -lpthread
