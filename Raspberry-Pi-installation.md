@@ -93,7 +93,7 @@ I have a mysql server running on an other hosts (alias mysql):
 >     pass = velbus
 
 * Config file `openHAB.cfg`
-# openHAB webservice REST API URl
+>     # openHAB webservice REST API URl
 >     REST_URL = http://openhab:8080/rest/items
 >     
 >     # URL used by openHAB
