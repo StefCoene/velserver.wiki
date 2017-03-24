@@ -94,11 +94,11 @@ I have a mysql server running on an other hosts (alias mysql):
 
 * Config file `openHAB.cfg`
 >     # openHAB webservice REST API URl
->     REST_URL = http://openhab:8080/rest/items
+>     REST_URL = http://localhost:8080/rest/items
 >     
 >     # URL used by openHAB
 >     # No '"' !
->     BASE_URL = http://velserver/velserver/service.pl
+>     BASE_URL = http://localhost/velserver/service.pl
 >     
 >     # openHAB items file that will populated with Velbus devices
 >     # Make sure that the user that runs the website can write to this file
@@ -118,7 +118,7 @@ I have a mysql server running on an other hosts (alias mysql):
 
 * Config file `velbus.cfg`
 >     install_directory = /home/velbus/velserver
->     host = velserver
+>     host = localhost
 >     port = 3788
 
 ## velserv
