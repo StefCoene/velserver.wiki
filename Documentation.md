@@ -7,7 +7,7 @@ This is the daemon that should be running all the time.  It monitors the bus and
 I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
 
 To start logger.pl at boot, you can add this to `/etc/rc.local` before the `exit 0`:
->   screen -d -m /home/velbus/velserver/bin/logger.pl
+> screen -d -m /home/velbus/velserver/bin/logger.pl
 
 You can reconnect to the screen session with `screen -r`.
 
@@ -20,7 +20,7 @@ Use option `-o` to see a list of available options.
 The date option can be used to put the current date and time on the bus. I recommend running this from the crontab at 4 'o clock in the morning so the correct time is transmitted to the modules after a change in the time caused by daylight savings.
 
 Example crontab entry:
->     0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
+> 0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
 
 ### `commands.pl -o scan`
 This will trigger a scan by sending a scan message to each possible address
@@ -46,10 +46,10 @@ This config file can be used with apache so `http://your_host_/verlserver` point
 
 ## `mysql.cfg`
 This config file need 4 parameters so the scripts can connect to your mysql database:
-* `HOST = localhost`: hostname or IP of your mysql server
-* `NAME = velbus`: name of database
-* `USER = velbus`: name of the user to connect to the database
-* `PASS = velbus`: password for the user
+* HOST = localhost: hostname or IP of your mysql server
+* NAME = velbus: name of database
+* USER = velbus: name of the user to connect to the database
+* PASS = velbus: password for the user
 
 ## `openHAB.cfg`
 This config file can be used to configure the openHAB paramaters:
