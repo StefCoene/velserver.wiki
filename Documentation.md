@@ -61,6 +61,6 @@ This config file can be used to configure the openHAB paramaters:
 * POLLING=3600: this specifies when openHAB will poll the items for changes, default = 60000000
 
 ## velbus.cfg
-* LOGDIR = log: if you set this, logfiles will be created in this directory (TODO: logfile rotation)
+* LOGDIR = log: if you set this, logfiles will be created in this directory relative to the base directory (TODO: logfile rotation)
 * HOST = localhost: this is the host or IP where velserv or an other TCPIP velbus server is running
 * PORT = 3788: port of the velbus TCPIP server
