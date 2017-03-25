@@ -53,8 +53,8 @@ This config file need 4 parameters so the scripts can connect to your mysql data
 
 ## openHAB.cfg
 This config file can be used to configure the openHAB paramaters:
-* REST_URL = http://localhoss:8080/rest/items: REST API url of your openHAB installation
-* BASE_URL = http://localhost/velserver/service.pl: url of you velserver installation, use by openHAB to pool for changes in the items
+* REST_URL = ht<span>tp://localhoss:8080/rest/items: REST API url of your openHAB installation
+* BASE_URL = ht<span>tp://localhost/velserver/service.pl: url of you velserver installation, use by openHAB to pool for changes in the items
 * ITEM_FILE = /etc/openhab2/items/velbus.items: item file that will be populated by velserver with velbus ite,s, make sure this file is writable by your webserver if you want to update this file from the website
 * GROUP_<NAME> = values: you can have multiple lines of these, multiple values can be specified seperated by a space. If a value start with %, the remaining is interpreted as a perl regular expression. See the file in the source for examples.
 * INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file
