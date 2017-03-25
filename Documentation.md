@@ -45,10 +45,10 @@ This config file can be used with apache so `http://your_host_/verlserver` point
 
 ## `mysql.cfg`
 This config file need 4 parameters so the scripts can connect to your mysql database:
-* `host = localhost`: hostname or IP of your mysql server
-* `name = velbus`: name of database
-* `user = velbus`: name of the user to connect to the database
-* `pass = velbus`: password for the user
+* `HOST = localhost`: hostname or IP of your mysql server
+* `NAME = velbus`: name of database
+* `USER = velbus`: name of the user to connect to the database
+* `PASS = velbus`: password for the user
 
 ## `openHAB.cfg`
 This config file can be used to configure the openHAB paramaters:
