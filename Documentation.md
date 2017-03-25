@@ -1,7 +1,7 @@
 # Available commands
 Commands can be find the `bin` directory.
 
-## Command `logger.pl`
+## Command logger.pl
 This is the daemon that should be running all the time.  It monitors the bus and uses the REST API of openHAB to push updates to openHAB. It also stores info in a mysql database.
 
 I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
@@ -11,29 +11,29 @@ To start logger.pl at boot, you can add this to `/etc/rc.local` before the `exit
 
 You can reconnect to the screen session with `screen -r`.
 
-## Command `commands.pl`
+## Command commands.pl
 This is can be used to send commands to the bus.
 I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
 Use option `-o` to see a list of available options.
 
-### `commands.pl -o date`
+### commands.pl -o date
 The date option can be used to put the current date and time on the bus. I recommend running this from the crontab at 4 'o clock in the morning so the correct time is transmitted to the modules after a change in the time caused by daylight savings.
 
 Example crontab entry:
 > 0 4 * * * /home/velbus/velserver/bin/commands.pl -o date
 
-### `commands.pl -o scan`
+### commands.pl -o scan
 This will trigger a scan by sending a scan message to each possible address
 
-### `commands.pl -o status`
+### commands.pl -o status
 This will get the status of all found modules. It will try to detect module and channel names.
 
 For the VMB7IN module, it will query the counter setting and configure the 4 first channels as either counter or button
 
-### `commands.pl -o openHAB`
+### commands.pl -o openHAB
 This will update the openHAB items file.
 
-## Command `pdf2txt.pl`
+## Command pdf2txt.pl
 This script reads the velbus protocol pdf files and extract all the information regarding the available commands. The result is saved in `Velbus_data_protocol_auto.pm`.
 
 This info is used by `logger.pl` to process the velbus messages. It also used when a message is placed on the bus to find the correct priority.
@@ -41,17 +41,17 @@ This info is used by `logger.pl` to process the velbus messages. It also used wh
 # Config files
 Commands can be find the `etc` directory.
 
-## `apache-velserver.conf`
+## apache-velserver.conf
 This config file can be used with apache so `http://your_host_/verlserver` points to the `www` directory. This website is a basic tool that can be used to see what velserver found out about your modules and channels. It can also be used to trigger a scan and generate the items file for openHAB.
 
-## `mysql.cfg`
+## mysql.cfg
 This config file need 4 parameters so the scripts can connect to your mysql database:
 * HOST = localhost: hostname or IP of your mysql server
 * NAME = velbus: name of database
 * USER = velbus: name of the user to connect to the database
 * PASS = velbus: password for the user
 
-## `openHAB.cfg`
+## openHAB.cfg
 This config file can be used to configure the openHAB paramaters:
 * REST_URL = http://localhoss:8080/rest/items: REST API url of your openHAB installation
 * BASE_URL = http://localhost/velserver/service.pl: url of you velserver installation, use by openHAB to pool for changes in the items
@@ -60,7 +60,7 @@ This config file can be used to configure the openHAB paramaters:
 * INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file
 * POLLING=3600: this specifies when openHAB will poll the items for changes, default = 60000000
 
-## `velbus.cfg`
+## velbus.cfg
 * LOGDIR = log: if you set this, logfiles will be created in this directory (TODO: logfile rotation)
 * HOST = localhost: this is the host or IP where velserv or an other TCPIP velbus server is running
 * PORT = 3788: port of the velbus TCPIP server
