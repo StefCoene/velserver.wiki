@@ -1,4 +1,6 @@
-# Documentation
+# Available commands
+Commands can be find the `bin` directory.
+
 ## Command `logger.pl`
 This is the daemon that should be running all the time.  It monitors the bus and uses the REST API of openHAB to push updates to openHAB. It also stores info in a mysql database.
 
@@ -34,3 +36,30 @@ This will update the openHAB items file.
 This script reads the velbus protocol pdf files and extract all the information regarding the available commands. The result is saved in `Velbus_data_protocol_auto.pm`.
 
 This info is used by `logger.pl` to process the velbus messages. It also used when a message is placed on the bus to find the correct priority.
+
+# Config files
+Commands can be find the `etc` directory.
+
+## `apache-velserver.conf`
+This config file can be used with apache so `http://your_host_/verlserver` points to the `www` directory. This website is a basic tool that can be used to see what velserver found out about your modules and channels. It can also be used to trigger a scan and generate the items file for openHAB.
+
+## `mysql.cfg`
+This config file need 4 parameters so the scripts can connect to your mysql database:
+* `host = localhost`: hostname or IP of your mysql server
+* `name = velbus`: name of database
+* `user = velbus`: name of the user to connect to the database
+* `pass = velbus`: password for the user
+
+## `openHAB.cfg`
+This config file can be used to configure the openHAB paramaters:
+* REST_URL = http://localhoss:8080/rest/items: REST API url of your openHAB installation
+* BASE_URL = http://localhost/velserver/service.pl: url of you velserver installation, use by openHAB to pool for changes in the items
+* ITEM_FILE = /etc/openhab2/items/velbus.items: item file that will be populated by velserver with velbus ite,s, make sure this file is writable by your webserver if you want to update this file from the website
+* GROUP_<NAME> = values: you can have multiple lines of these, multiple values can be specified seperated by a space. If a value start with %, the remaining is interpreted as a perl regular expression. See the file in the source for examples.
+* INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file
+* POLLING=3600: this specifies when openHAB will poll the items for changes, default = 60000000
+
+## `velbus.cfg`
+* LOGDIR = log: if you set this, logfiles will be created in this directory (TODO: logfile rotation)
+* HOST = localhost: this is the host or IP where velserv or an other TCPIP velbus server is running
+* PORT = 3788: port of the velbus TCPIP server
