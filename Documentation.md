@@ -1,9 +1,11 @@
 # Documentation
 ## Command `logger.pl`
-This is the basic daemon that should be running all the time.
-I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
-It monitors the bus and uses the REST API of openHAB to push updates to openHAB.
+This is the daemon that should be running all the time.  It monitors the bus and uses the REST API of openHAB to push updates to openHAB. It also stores info in a mysql database.
 
+I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
+
+To start logger.pl at boot, you can add this to `/etc/rc.local`:
+>   screen -d -m /home/velbus/velserver/bin/logger.pl
 ## Command `commands.pl`
 This is can be used to send commands to the bus.
 I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
