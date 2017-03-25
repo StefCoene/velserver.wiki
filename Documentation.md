@@ -8,6 +8,7 @@ I run it from screen so it runs in the background, but I can reconnect to the sc
 
 To start logger.pl at boot, you can add this to `/etc/rc.local` before the `exit 0`:
 >   screen -d -m /home/velbus/velserver/bin/logger.pl
+
 You can reconnect to the screen session with `screen -r`.
 
 ## Command `commands.pl`
