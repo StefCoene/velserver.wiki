@@ -6,13 +6,13 @@ I recommend to change the Temperature Sensor settings for the touch displays and
 I found some bugs in some modules. This causes problems with the nae of channels (name was truncated to 15 characters). It's also possible that you have to upgrade the firmware if the module name is not detected.
 
 These are the modules and the firmware levels I have in my setup. These combinations are working:
-VMB2BLE, 2 channel blind module: 1647
-VMB4DC, 0/1 to 10V dimmer controller module: 1509
-VMB4RYNO, 4 channel relay module with normal open contacts: 1409
-VMB7IN, 7 channel input module: 1439
-VMBGP4, One, two or four touch button smodule: 1521
-VMBGPOD, Touch panel with Oled display: 1521
-VMBPIRM, Mini PIR detector module: 1607
+* VMB2BLE, 2 channel blind module: 1647
+* VMB4DC, 0/1 to 10V dimmer controller module: 1509
+* VMB4RYNO, 4 channel relay module with normal open contacts: 1409
+* VMB7IN, 7 channel input module: 1439
+* VMBGP4, One, two or four touch button smodule: 1521
+* VMBGPOD, Touch panel with Oled display: 1521
+* VMBPIRM, Mini PIR detector module: 1607
 
 # Available commands
 Commands can be find the `bin` directory.
