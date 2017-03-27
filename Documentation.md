@@ -73,7 +73,7 @@ This config file can be used to configure the openHAB paramaters:
 * BASE_URL = ht<span>tp://localhost/velserver/service.pl: url of you velserver installation, use by openHAB to pool for changes in the items
 * ITEM_FILE = /etc/openhab2/items/velbus.items: item file that will be populated by velserver with velbus ite,s, make sure this file is writable by your webserver if you want to update this file from the website
 * GROUP_<NAME> = values: you can have multiple lines of these, multiple values can be specified seperated by a space. If a value start with %, the remaining is interpreted as a perl regular expression. See the file in the source for examples.
-* INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file
+* INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file, comment out with a # to disable
 * POLLING=3600: this specifies when openHAB will poll the items for changes, default = 60000000
 
 ## velbus.cfg
