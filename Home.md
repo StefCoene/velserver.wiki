@@ -63,6 +63,3 @@ If you want to place the scripts somewhere else, you need to update these files 
 * `etc/apache-velserver.conf`
 * `www/index.pl`
 * `www/service.pl`
-
-# Apache config file
-The config file etc/apache-velserver.conf must be included in apache so http://<your server>/velserver is server from the www directory. If you change the sub directory /velserver, you also have to update the config file `etc/openHAB.cfg`
