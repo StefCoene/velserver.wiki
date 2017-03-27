@@ -29,18 +29,13 @@
 
 ## TODO:
 - document openHAB graphs and other 'nice to know'
-- document config files
 - list velbus modules + what's working
 - XML output for webservice (currently only json)
-- mysql database export
+- mysql database import file for initialization
 - installation script (needed for library include path)
 - merge information from http://www.docum.org/drupal/content/velbus-software
-- install instructions
 - better logging
-- example command for starting logger.pl at bootup
-
-## DONE
-- upload protocol files + pdf2txt.pl
+- better security by running scripts as a non-root user
 
 # Bugs
 I found some bugs in the code of velbus.
