@@ -47,21 +47,6 @@ I found some bugs in the code of velbus.
 - The third part of the name of the second blind channel is not correct, it returns the third part of the name of the first channel. There is new firmware for this issue.
 - Channel names are truncated to 15 characters. There is a new velbuslink software for this issue.
 
-# Documentation
-## Command `logger.pl`
-This is the basic daemon that should be running all the time.
-I run it from screen so it runs in the background, but I can reconnect to the screen session to see what's happening.
-It monitors the bus and uses the REST API of openHAB to push updates to openHAB.
-
-## Command `commands.pl`
-This is can be used to send commands to the bus.
-I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
-Use option -o to see a list of available options.
-
-## Command `pdf2txt.pl`
-This script reads the velbus protocol pdf files and extract all the information regarding the available commands.
-The result is used by logger.pl to process the velbus messages.
-
 # Requirements: what do I need?
 - linux server
 - working [velbus](http://www.velbus.eu/) setup
@@ -71,10 +56,11 @@ The result is used by logger.pl to process the velbus messages.
 - openHAB with at least http binding
 
 # Install path
-The scripts are developed with `/data/velserver` as install directory.
-If you want to place the scripts somewhere else, you need to update these files and change all occurrences of `/data/velserver`:
+The scripts are developed with `/home/velbus/velserver` as install directory.
+If you want to place the scripts somewhere else, you need to update these files and change all occurrences of `/home/velbus/velserver` in the following files:
 * `bin/commands.pl`
 * `bin/logger.pl`
+* `etc/apache-velserver.conf`
 * `www/index.pl`
 * `www/service.pl`
 
