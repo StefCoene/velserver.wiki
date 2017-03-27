@@ -60,6 +60,8 @@ Commands can be find the `etc` directory.
 ## apache-velserver.conf
 This config file can be used with apache so `http://your_host_/verlserver` points to the `www` directory. This website is a basic tool that can be used to see what velserver found out about your modules and channels. It can also be used to trigger a scan and generate the items file for openHAB.
 
+If you change the sub directory `/velserver`, you also have to update the config file `etc/openHAB.cfg`
+
 ## mysql.cfg
 This config file need 4 parameters so the scripts can connect to your mysql database:
 * HOST = localhost: hostname or IP of your mysql server
