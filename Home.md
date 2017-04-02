@@ -2,6 +2,7 @@
 [Velbus](https://www.velbus.eu/) is domotica hardware build by Velleman.
 It has no built-in option for communication with the rest of the world.
 Luckily the protocol is well documented.
+
 So I wrote some perl code to monitor the bus used by Velbus. I also wrote a small webservice that can be used to put commands on the bus.
 I also integrated the OpenHAB REST API in my code so updates are send in real time to OpenHAB.
 
