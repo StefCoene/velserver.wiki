@@ -36,6 +36,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 - auto process the velbus protocol files and extract the needed information
 
 ## TODO:
+- in the list of discovered modules: print a warning for not-supported modules, check the firmware level
 - document openHAB graphs and other 'nice to know'
 - list velbus modules + what's working
 - XML output for webservice (currently only json)
