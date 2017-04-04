@@ -25,9 +25,11 @@ This is a list of modules:
 | VMB6PBN | 17 | Push button interface modulefor 4 or 6 NIKO push buttons |
 | VMB2PBN | 18 | Push button modulefor 1 or 2 NIKO push buttons |
 | VMB2BLE | 1D | 2 channel blind module | OK | 
-| VMBGPx | 1E | One, two or four touch buttonsmodule | OK | 
+| VMBGPx: VMBGP1 | 1E | **One**, two or four touch buttonsmodule | OK HC | 
+| VMBGPx: VMBGP2 | 1F | One, **two** or four touch buttonsmodule | OK HC | 
+| VMBGPx: VMBGP4 | 20 | One, two or **four** touch buttonsmodule | OK HC | 
 | VMB7IN | 22 | 7 channel input module | OK | 
-| VMBGPOD | 28 | Touch panel with Oled display | OK | 
+| VMBGPOD | 28 | Touch panel with Oled display | OK HC | 
 | VMB1RYNOS | 29 | 1 channel relay module |
 | VMBPIRM | 2A | Mini PIR detector module | OK | 
 | VMBPIRC | 2B | Ceiling PIR detector module |
@@ -36,3 +38,4 @@ This is a list of modules:
 | VMB1BLS | 2E | 1 channel blind module |
 
 * OK: tested by Stef Coene
+* HC: Heater Control
