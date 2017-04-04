@@ -34,3 +34,5 @@ This is a list of modules:
 | VMBPIRO | 2C | Outdoor PIR detector module |
 | VMBGP4PIR | 2D | Four touch buttons with PIR detectormodule |
 | VMB1BLS | 2E | 1 channel blind module |
+
+* OK: tested by Stef Coene
