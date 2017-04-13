@@ -22,15 +22,14 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
    - used by openHAB to push updates on the bus
 
 ## What works / features:
-- trigger a scan on the bus via commands.pl
+- trigger a scan of all modules on the bus
 - discover the modules on the bus caused by a scan
-- get a status of the modules and channels, get the name of the channels and the modules
+- get the name of the channels and the modules
 - get status of relays, temperature sensors, dimmers, shutters, counters
-- put date & time on the bus (handy to sync the clock in case of a power failure or daylight saving time)
+- put date & time on the bus (handy to sync the clock in case of a power failure or daylight saving time changes)
 - process all messages on the bus and push the changes to openHAB via REST API
    - TODO: make list of what's pushed to openHAB
-- control relays, dimmers shutters
-- control heater mode and/or desired temperature
+- control relays, dimmers shutters, heater mode and/or desired temperature
 - webservice for integration with openHAB or other software
 - generate velbus items file for openHAB
 - auto process the velbus protocol files and extract the needed information
@@ -38,9 +37,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 ## TODO:
 - in the list of discovered modules: print a warning for not-supported modules, check the firmware level
 - document openHAB graphs and other 'nice to know'
-- list velbus modules + what's working
-- XML output for webservice (currently only json)
-- mysql database import file for initialization
+- XML output for webservice (currently only json since this works for openHAB)
 - installation script (needed for library include path)
 - merge information from http://www.docum.org/drupal/content/velbus-software
 - better logging
@@ -52,7 +49,7 @@ I found some bugs in the code of velbus.
 - Channel names are truncated to 15 characters. There is a new velbuslink software for this issue.
 
 # Requirements: what do I need?
-- linux server
+- linux server (tested on windows)
 - working [velbus](http://www.velbus.eu/) setup
 - velserv running: source can be found [here](http://leachy.homeip.net/velbus/) or an other server like jvelbusd
 - mysql database
