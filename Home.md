@@ -19,7 +19,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
    - put current date and time on the bus
 - web service
    - used by openHAB to poll for the status
-   - used by openHAB to put updates on the bus
+   - used by openHAB to push updates on the bus
 
 ## What works / features:
 - trigger a scan on the bus via commands.pl
