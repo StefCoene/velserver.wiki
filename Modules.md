@@ -23,30 +23,27 @@ This is a list of all modules:
 | VMB1TC | 0D | TemperatureController Module |  
 | VMB1TC | 0E | TemperatureController Module |
 | VMB1LED | 0F | PWM LED strip dimmer module |
-| VMB4RYLD | 10 | 4 channel relay module with directload connections | OK | 
-| VMB4RYNO | 11 | 4 channel relay module with normalopen contacts | OK | 
-| VMB4DC | 12 | 0/1 to 10V dimmer controller module | OK | 
+| VMB4RYLD | 10 | 4 channel relay module with directload connections | tested | 
+| VMB4RYNO | 11 | 4 channel relay module with normalopen contacts | tested | 
+| VMB4DC | 12 | 0/1 to 10V dimmer controller module | tested | 
 | VMBLCDWB | 13 | Multi page push button module |
 | VMBDME | 14 | Dimmer module |
 | VMBDMI | 15 | Velbus dimmer for resistive orinductive load |
 | VMB8PBU | 16 | Push button interface module |
 | VMB6PBN | 17 | Push button interface modulefor 4 or 6 NIKO push buttons |
 | VMB2PBN | 18 | Push button modulefor 1 or 2 NIKO push buttons |
-| VMB2BLE | 1D | 2 channel blind module | OK | 
-| VMBGPx: VMBGP1 | 1E | **One**, two or four touch buttonsmodule | OK HC | 
-| VMBGPx: VMBGP2 | 1F | One, **two** or four touch buttonsmodule | OK HC | 
-| VMBGPx: VMBGP4 | 20 | One, two or **four** touch buttonsmodule | OK HC | 
-| VMB7IN | 22 | 7 channel input module | OK | 
-| VMBGPOD | 28 | Touch panel with Oled display | OK HC | 
+| VMB2BLE | 1D | 2 channel blind module | tested | 
+| VMBGPx: VMBGP1 | 1E | **One**, two or four touch buttonsmodule | tested | 
+| VMBGPx: VMBGP2 | 1F | One, **two** or four touch buttonsmodule | tested | 
+| VMBGPx: VMBGP4 | 20 | One, two or **four** touch buttonsmodule | tested | 
+| VMB7IN | 22 | 7 channel input module | tested | 
+| VMBGPOD | 28 | Touch panel with Oled display | tested | 
 | VMB1RYNOS | 29 | 1 channel relay module |
-| VMBPIRM | 2A | Mini PIR detector module | OK | 
+| VMBPIRM | 2A | Mini PIR detector module | tested | 
 | VMBPIRC | 2B | Ceiling PIR detector module |
 | VMBPIRO | 2C | Outdoor PIR detector module |
 | VMBGP4PIR | 2D | Four touch buttons with PIR detectormodule |
 | VMB1BLS | 2E | 1 channel blind module |
-
-* OK: tested by Stef Coene
-* HC: Heater Control
 
 # Detail
 ## 1-2-4 touch and OLED
