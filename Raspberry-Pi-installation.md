@@ -2,7 +2,7 @@
 I recently installed velserver on a new PI and these are the steps I did:
 
 # General
-* give your PI a fixed IP address in config file `/etc/dhcpcd.conf`:
+* Give your PI a fixed IP address in config file `/etc/dhcpcd.conf`:
 >     # Custom static IP address for eth0.
 >     interface eth0
 >     static ip_address=192.168.1.3/24
