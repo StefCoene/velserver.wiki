@@ -83,6 +83,8 @@ These groups are also defined in the config file of velserver and are used to gr
 >     apt-get install apache2 libcgi-session-perl
 >     a2enmod cgi
 >     service apache2 restart
+* Configure logrotate:
+>     ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver
 
 ## config files
 * Config file `mysql.cfg`
@@ -122,7 +124,7 @@ I have a mysql server running on an other hosts (alias mysql):
 >     port = 3788
 
 ## velserv
-* compile velserv
+* compile velserv or use a pre-compiled binary in the bin directory
 * TODO: start script
 >     cd /home/velbus/velserver/src
 >     gcc -o velserv velserv.c -lpthread
