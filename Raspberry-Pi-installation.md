@@ -71,7 +71,7 @@ These groups are also defined in the config file of velserver and are used to gr
 * Go to /home/velbus and pull the git repository:
 >     mkdir /home/velbus
 >     cd /home/velbus
->     git pull https://github.com/StefCoene/velserver
+>     git clone https://github.com/StefCoene/velserver
 * Make the openHAB items file and make sure we can update it from the website (TODO: better security):
 >     touch /etc/openhab2/items/velbus.items
 >     chown www-data: /etc/openhab2/items/velbus.items
