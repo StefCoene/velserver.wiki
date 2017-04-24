@@ -64,6 +64,10 @@ This website has also a webservice that will be used by OpenHAB to poll for the 
 
 If you change the sub directory `/velserver`, you also have to update the config file `etc/openHAB.cfg`.
 
+## logrotate-velserver.cfg
+This logfile can be used by logrotate so the logfiles are rotate. I recommend creating a symlink if you want to use lofrotate to rotate the logfiles:
+> ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver
+
 ## mysql.cfg
 This config file need 4 parameters so velserver can connect to your mysql database:
 * HOST = localhost: hostname or IP of your mysql server
@@ -84,7 +88,3 @@ This config file can be used to configure the openHAB paramaters. If OpenHAB is 
 * LOGDIR = log: if you set this, logfiles will be created in this directory relative to the base directory
 * HOST = localhost: this is the host or IP where velserv or an other TCPIP velbus server is running
 * PORT = 3788: port of the velbus TCPIP server
-
-## logrotate-velserver.cfg
-This logfile can be used by logrotate so the logfiles are rotate. I recommend creating a symlink if you want to use lofrotate to rotate the logfiles:
-> ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver
