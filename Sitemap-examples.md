@@ -6,11 +6,10 @@ A button is like switch except that there is no ON and OFF state. This can be fi
 
 when you define a button.
 
-
 # Temperature control
-It's for a touch display with address 31. It can switch the mode or set the temperature.
+It's for a touch display with address 31. It can switch the mode and/or set the temperature directly.
 
-Relay channel 2 on address 23 is used to control the heater
+Relay channel 2 on address 23 is used to control the heater.
 
 >        Frame label="Heating" {
 >           Switch   item=HeaterMode_31 mappings=[2=Day, 3=Night]
