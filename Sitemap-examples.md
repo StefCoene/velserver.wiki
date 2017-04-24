@@ -44,11 +44,11 @@ OpenHAB config file sitemap.cfg:
 
 velserver config file openhab.cfg:
 
->    GROUP_G_DIMMERS_ALL        = %^Dimmer.+
->    GROUP_G_BLINDS_ALL         = %^Blind.+
->    GROUP_G_TEMPERATURE_ALL    = %^Temperature.+
->    GROUP_G_HEATER_ALL         = %^Heater.+
->    GROUP_G_RELAY_ALL          = %^Relay.+
->    GROUP_G_COUNTER_ALL        = %^Counter.+ %^Divider.+
->    GROUP_G_COUNTERCURRENT_ALL = %^CounterCurrent.+
->    GROUP_G_BUTTON_ALL         = %^Button.+
+>      GROUP_G_DIMMERS_ALL        = %^Dimmer.+
+>      GROUP_G_BLINDS_ALL         = %^Blind.+
+>      GROUP_G_TEMPERATURE_ALL    = %^Temperature.+
+>      GROUP_G_HEATER_ALL         = %^Heater.+
+>      GROUP_G_RELAY_ALL          = %^Relay.+
+>      GROUP_G_COUNTER_ALL        = %^Counter.+ %^Divider.+
+>      GROUP_G_COUNTERCURRENT_ALL = %^CounterCurrent.+
+>      GROUP_G_BUTTON_ALL         = %^Button.+
