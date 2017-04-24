@@ -1,7 +1,9 @@
 These are some examples that can be used
 
 # Button
-A button is like switch except that there is no ON and OFF state. This can be fixed in the sitemap with a mapping. Just add 'mappings=[ON="Go!"]' when you define a button.
+A button is like switch except that there is no ON and OFF state. This can be fixed in the sitemap with a mapping. Just add
+> mappings=[ON="Go!"]
+when you define a button.
 
 
 # Temperature control
