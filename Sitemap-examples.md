@@ -1,5 +1,10 @@
-This is an example that can be bused in an openHAB sitemap.
+These are some examples that can be used
 
+# Button
+A button is like switch except that there is no ON and OFF state. This can be fixed in the sitemap with a mapping. Just add 'mappings=[ON="Go!"]' when you define a button.
+
+
+# Temperature control
 It's for a touch display with address 31. It can switch the mode or set the temperature.
 
 Relay channel 2 on address 23 is used to control the heater
