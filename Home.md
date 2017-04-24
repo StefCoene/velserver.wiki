@@ -19,7 +19,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
    - put current date and time on the bus
 - web service
    - used by openHAB to poll for the status
-   - used by openHAB to push updates on the bus
+   - used by openHAB to put commands on the bus to control the Velbus modules
 
 ## What works / features:
 - trigger a scan of all modules on the bus
@@ -31,8 +31,8 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
    - TODO: make list of what's pushed to openHAB
 - control relays, dimmers shutters, heater mode and/or desired temperature
 - webservice for integration with openHAB or other software
-- generate velbus items file for openHAB
-- auto process the velbus protocol files and extract the needed information
+- generate Velbus items file for openHAB
+- auto process the Velbus protocol files and extract the needed information
 
 ## TODO:
 - in the list of discovered modules: print a warning for not-supported modules, check the firmware level
@@ -44,17 +44,17 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 - better security by running scripts as a non-root user
 
 # Bugs
-I found some bugs in the code of velbus.
+I found some bugs in the code of Velbus.
 - The third part of the name of the second blind channel is not correct, it returns the third part of the name of the first channel. There is new firmware for this issue.
 - Channel names are truncated to 15 characters. There is a new velbuslink software for this issue.
 
 # Requirements: what do I need?
 - linux server (tested on windows)
-- working [velbus](http://www.velbus.eu/) setup
+- working [Velbus](http://www.velbus.eu/) setup
 - velserv running: source can be found [here](http://leachy.homeip.net/velbus/) or an other server like jvelbusd
 - mysql database
 - apache with perl module
-- openHAB with at least http binding
+- openHAB with the http binding
 
 # Install path
 The scripts are developed with `/home/velbus/velserver` as install directory.
