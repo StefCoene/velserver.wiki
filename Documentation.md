@@ -87,4 +87,4 @@ This config file can be used to configure the openHAB paramaters. If OpenHAB is 
 
 ## logrotate-velserver.cfg
 This logfile can be used by logrotate so the logfiles are rotate. I recommend creating a symlink if you want to use lofrotate to rotate the logfiles:
-`ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver`
+> ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver
