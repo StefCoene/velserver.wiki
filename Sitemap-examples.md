@@ -31,16 +31,16 @@ You can graph them if you include this in your OpenHAB sitemap.cfg:
 I group the Velbus items and put them in the sitemap:
 
 OpenHAB config file sitemap.cfg:
->    Frame label="Group rules" {
->       Group item=G_ALL
->       Group item=G_DIMMERS_ALL
->       Group item=G_BLINDS_ALL
->       Group item=G_TEMPERATURE_ALL
->       Group item=G_HEATER_ALL
->       Group item=G_RELAY_ALL
->       Group item=G_COUNTER_ALL
->       Group item=G_BUTTON_ALL
->    }
+>     Frame label="Group rules" {
+>        Group item=G_ALL
+>        Group item=G_DIMMERS_ALL
+>        Group item=G_BLINDS_ALL
+>        Group item=G_TEMPERATURE_ALL
+>        Group item=G_HEATER_ALL
+>        Group item=G_RELAY_ALL
+>        Group item=G_COUNTER_ALL
+>        Group item=G_BUTTON_ALL
+>     }
 
 velserver config file openhab.cfg:
 
