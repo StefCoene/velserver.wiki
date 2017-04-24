@@ -52,4 +52,4 @@ velserver config file openhab.cfg:
 >      GROUP_G_COUNTER_ALL        = %^Counter.+ %^Divider.+
 >      GROUP_G_COUNTERCURRENT_ALL = %^CounterCurrent.+
 >      GROUP_G_BUTTON_ALL         = %^Button.+
->      GROUP_G_ALL = %.
+>      GROUP_G_ALL                = %.
