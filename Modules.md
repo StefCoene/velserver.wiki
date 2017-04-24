@@ -53,7 +53,7 @@ This is a list of all modules:
 * 28 VMBGPOD: Touch panel with Oled display (**tested**)
 * 2D VMBGP4PIR: Four touch buttons with PIR detectormodule
 
-I recommended to configure the modules so they broadcast the temperature every minute.
+I recommend to configure the modules so they broadcast the temperature every minute.
 This broadcast will be picked up by velserver.
 
 The type of the VMBGPOD module is 21 according to the protocol files. But my module is reporting type 28. So I think the protocol file is wrong. **Update**: protocol file is updated, type is 28.
