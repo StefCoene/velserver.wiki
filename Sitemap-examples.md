@@ -17,3 +17,37 @@ Relay channel 2 on address 23 is used to control the heater.
 >           Text     item=Temperature_31
 >           Text     item=Relay_23_02
 >        }
+
+# Temperature graphs
+If you add this to your velserver openhab.cfg config file:
+> GROUP_G_TEMPERATURE_ALL    = %^Temperature.+
+
+The group TEMPERATURE_ALL will contain all Velbus temperatures.
+You can graph them if you include this in your OpenHAB sitemap.cfg:
+
+> Chart item=G_TEMPERATURE_ALL     period=W refresh=300 service="jdbc"
+
+# Velbus group
+I group the Velbus items and put them in the sitemap:
+
+OpenHAB config file sitemap.cfg:
+>   Frame label="Group rules" {
+>      Group item=G_ALL
+>      Group item=G_DIMMERS_ALL
+>      Group item=G_BLINDS_ALL
+>      Group item=G_TEMPERATURE_ALL
+>      Group item=G_HEATER_ALL
+>      Group item=G_RELAY_ALL
+>      Group item=G_COUNTER_ALL
+>      Group item=G_BUTTON_ALL
+>   }
+
+velserver config file openhab.cfg:
+> GROUP_G_DIMMERS_ALL        = %^Dimmer.+
+> GROUP_G_BLINDS_ALL         = %^Blind.+
+> GROUP_G_TEMPERATURE_ALL    = %^Temperature.+
+> GROUP_G_HEATER_ALL         = %^Heater.+
+> GROUP_G_RELAY_ALL          = %^Relay.+
+> GROUP_G_COUNTER_ALL        = %^Counter.+ %^Divider.+
+> GROUP_G_COUNTERCURRENT_ALL = %^CounterCurrent.+
+> GROUP_G_BUTTON_ALL         = %^Button.+
