@@ -10,7 +10,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 ## How it works
 - written in perl
 - daemon that monitors the messages on the bus:
-   - all messages are logged in mysql
+   - all messages are logged in mysql or built-in SQLite database
    - changes are forwarded to openHAB (temperature, buttons, dimmers, relays, counters, ...)
 - basic web interface and command utility line to:
    - scan the bus
@@ -20,6 +20,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 - web service
    - used by openHAB to poll for the status
    - used by openHAB to put commands on the bus to control the Velbus modules
+   - this can be an apache cgi-bin script or a built-in mini webserver
 
 ## What works / features:
 - trigger a scan of all modules on the bus
@@ -43,17 +44,17 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 - better logging
 - better security by running scripts as a non-root user
 
-# Bugs
+# Velbus bugs
 I found some bugs in the code of Velbus.
 - The third part of the name of the second blind channel is not correct, it returns the third part of the name of the first channel. There is new firmware for this issue.
 - Channel names are truncated to 15 characters. There is a new velbuslink software for this issue.
 
 # Requirements: what do I need?
-- linux server (tested on windows)
+- linux server (also tested on windows)
 - working [Velbus](http://www.velbus.eu/) setup
 - velserv running: source can be found [here](http://leachy.homeip.net/velbus/) or an other server like jvelbusd
-- mysql database
-- apache with perl module
+- mysql database (optional: you can use built-in SQLite database)
+- apache with perl module (optional: you can use a built-in mini webserver)
 - openHAB with the http binding
 
 # Install path
@@ -61,6 +62,7 @@ The scripts are developed with `/home/velbus/velserver` as install directory.
 If you want to place the scripts somewhere else, you need to update these files and change all occurrences of `/home/velbus/velserver` in the following files:
 * `bin/commands.pl`
 * `bin/logger.pl`
+* `bin/webserver.pl`
 * `etc/apache-velserver.conf`
 * `www/index.pl`
 * `www/service.pl`
