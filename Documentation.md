@@ -27,6 +27,12 @@ To start logger.pl at boot, you can add this to `/etc/rc.local` before the `exit
 
 You can reconnect to the screen session with `screen -r`. For more information about screen, see http://www.pixelbeat.org/lkdb/screen.html
 
+## Command webserver.pl
+When you run this, a mini webserver is started. This can replace the apache + cgi-bin modules.
+This can be handy if you want to run these scripts on windows since you only need perl with the default modules.
+
+If you use this, then you need to set `BASE_URL = http://localhost/service` in `openHAB.cfg` (change localhost to ip or name of you the server where you run webserver.pl). This is the URL used by OpenHAB.
+
 ## Command commands.pl
 This is can be used to send commands to the bus.
 I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
@@ -65,7 +71,7 @@ This website has also a webservice that will be used by OpenHAB to poll for the 
 If you change the sub directory `/velserver`, you also have to update the config file `etc/openHAB.cfg`.
 
 ## logrotate-velserver.cfg
-This logfile can be used by logrotate so the logfiles are rotate. I recommend creating a symlink if you want to use lofrotate to rotate the logfiles:
+This logfile can be used by logrotate so the logfiles are rotate on Linux. I recommend creating a symlink if you want to use lofrotate to rotate the logfiles:
 > ln -s /home/velbus/velserver/etc/logrotate-velserver.cfg /etc/logrotate.d/velserver
 
 ## mysql.cfg
@@ -75,11 +81,15 @@ This config file need 4 parameters so velserver can connect to your mysql databa
 * USER = velbus: name of the user to connect to the database
 * PASS = velbus: password for the user
 
+If this config file does not exist, a SQLite database will be created in the `db/` directory. This can be handy if you want to run these scripts on Windows or on Linux if you don't have a mysql server running.
+
+This database is only used to cache information and can be deleted and recreated if needed.
+
 ## openHAB.cfg
 This config file can be used to configure the openHAB paramaters. If OpenHAB is not running on the same host as velserver, change this to correct ip or names.
 * REST_URL = ht<span>tp://localhost:8080/rest/items</span>: REST API url of your openHAB installation
-* BASE_URL = ht<span>tp://localhost/velserver/service.pl</span>: url of your velserver installation, used by OpenHAB to poll for changes
-* ITEM_FILE = /etc/openhab2/items/velbus.items: item file that will be populated by velserver with Velbus items, make sure this file is writable by your webserver if you want to update this file from the website
+* BASE_URL = ht<span>tp://localhost/velserver/service.pl</span>: url of your velserver installation, used by OpenHAB to poll for changes. If you use the built-in webserver (`bin/webserver.pl`) then this is of the form ht<span>tp://localhost/service</span>
+* ITEM_FILE = /etc/openhab2/items/velbus.items: item file that will be populated by velserver with Velbus items, make sure this file is writable by your webserver if you want to update this file from the website. Example for windows: C:/velserver/etc/velbus.items
 * GROUP_<NAME> = values: you can have multiple lines of these, multiple values can be specified separated by a space. If a value start with %, the remaining is interpreted as a perl regular expression. See the file in the source for examples.
 * INCLUDE_AC_IN_NAME = yes: if you set this, the internal name will be printed in the velbus items file, comment out with a # to disable
 * POLLING=3600: this specifies the polling interval OpenHAB will use to poll the items for changes, default = 3600
