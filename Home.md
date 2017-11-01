@@ -52,7 +52,7 @@ I found some bugs in the code of Velbus.
 # Requirements: what do I need?
 - linux server (also tested on windows)
 - working [Velbus](http://www.velbus.eu/) setup
-- velserv running: source can be found [here](http://leachy.homeip.net/velbus/) or an other server like jvelbusd
+- TCP server for velbus, see [here](https://github.com/StefCoene/velserver/wiki/TCP-server-for-Velbus)
 - mysql database (optional: you can use built-in SQLite database)
 - apache with perl module (optional: you can use a built-in mini webserver)
 - openHAB with the http binding
