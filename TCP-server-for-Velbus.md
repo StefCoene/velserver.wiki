@@ -11,6 +11,8 @@ Theses is an (in-)complete list:
 * http://velbus.blog.free.fr/
 * http://leachy.homeip.net/velbus/velserv.c
 
-I used velserv.c and compiled it for 32 bit Intel Linux, 64 bit Intel Linux and arm Linux (found in PI).
-The source file (in src directory( and binary files (in bin directory) are included in velserver.
-You can just start it. By default it will use /dev/ttyACM0, run as daemon in the background and listen to port 3788.
+I use velserv.c (source can be found [here](http://leachy.homeip.net/velbus/)) and compiled it for 32 bit Intel Linux, 64 bit Intel Linux and arm Linux (found in PI).
+
+The source file (in src directory) and binary files (in bin directory) are included in velserver.
+
+You can just start the binary you need. By default it will use /dev/ttyACM0, run as daemon in the background and listen to port 3788.
