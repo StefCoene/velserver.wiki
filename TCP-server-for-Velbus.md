@@ -1,7 +1,9 @@
 To be able to communicate with multiple programs to the Velbus hardware, it is recommended to install and run a so called 'TCP server for Velbus'.
-This daemon will communicate with the USB or serial connection to your Velbus bus. You can open multiple connections via TCP to this daemon.
+
+This daemon will communicate with the USB or serial connection to your Velbus bus. You can open multiple connections via TCP to this daemon. VelbusLink can also use this to connect to your Velbus bus.
 
 There are multiple implementations of it.
+
 Theses is an (in-)complete list:
 * https://github.com/niobos/velbusd
 * https://github.com/openremote/Documentation/blob/Velbus/JVelbusD.zip
