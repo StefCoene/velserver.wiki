@@ -46,7 +46,7 @@ I also integrated the OpenHAB REST API in my code so updates are send in real ti
 
 # Velbus bugs
 I found some bugs in the code of Velbus.
-- The third part of the name of the second blind channel is not correct, it returns the third part of the name of the first channel. There is new firmware for this issue.
+- The third part of the name of the second blind channel is not correct, it returns the third part of the name of the first channel. There is a new firmware for this issue.
 - Channel names are truncated to 15 characters. There is a new velbuslink software for this issue.
 
 # Requirements: what do I need?
