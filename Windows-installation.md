@@ -11,8 +11,10 @@ Direct link: https://github.com/StefCoene/velserver/archive/master.zip).
 Extract it to C:\velserver so you have the folder bin as C:\velserver\bin.
 
 Change all occurences of "/home/velbus/velserver" to "C:/velserver" in bin/logger.pl, bin/commands.pl and bin/webserver.pl:
->    use lib C:/velserver/lib" ;
->    $global{Config}{BaseDir} = "C:/velserver" ;
+
+> use lib C:/velserver/lib" ;
+
+> $global{Config}{BaseDir} = "C:/velserver" ;
 
 If you don't have a mysql server, you can use an internal database to store the information. To do this, rename etc/mysql.cfg to etc/mysql.cfg.disabled.
 
@@ -31,15 +33,16 @@ Download nssm from http://nssm.cc/download.
 
 Once downloaded and extracted, open a Command Prompt, go to the extraced directory and execute 'nssm install.
 
-Create 2 new services with these settings:
+Create a new services with these settings:
 * Path = C:/Strawberry/perl/bin/perl
 * Arguments = C:/velserver/bin/logger.pl
 * Service name = Velserver_logger
 
+And a second:
 * Path = C:/Strawberry/perl/bin/perl
 * Arguments = C:/velserver/bin/webserver.pl
 * Service name = Velserver_webserver
 
-Go to the services and start the 2 new services.
+Go to the services control panel and start the 2 new services.
 
 Voila, done, you should be able to go to http://localhost/ and start using velserver.
