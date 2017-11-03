@@ -3,18 +3,15 @@ I recently installed velserver on a new PI and these are the steps I did:
 
 # General
 * Give your PI a fixed IP address in config file `/etc/dhcpcd.conf` (If your network is NOT 192.168.1.0/255.255.255.0, you also have to change the apache configuration file `apache-velserver.conf`):
->   # Custom static IP address for eth0.
->   interface eth0
->   static ip_address=192.168.1.3/24
->   static routers=192.168.1.1
->   static domain_name_servers=192.168.1.10
+> interface eth0> static ip_address=192.168.1.3/4
+> static routers=192.168.1.1
+> static domain_name_servers=192.168.1.10
 
 * Install needed packages:
->   apt update
->   apt upgrade
->   apt-get autoremove
->   apt-get install screen
->   apt-get clean
+    apt upgrade
+    apt-get autoremove
+    apt-get install screen
+    apt-get clean
 
 # OpenHAB
 ## Java
