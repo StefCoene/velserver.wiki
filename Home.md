@@ -1,25 +1,25 @@
-# What is this?
-[Velbus](https://www.velbus.eu/) is domotica hardware build by Velleman.
-It has no built-in option for communication with the rest of the world.
-Luckily the protocol is well documented.
+# What is velserver?
+[Velbus](https://www.velbus.eu/) is domotica hardware build by Velleman, a Belgium company.
+It has no built-in option for communication with the rest of the world. You can buy https://www.velbus.eu/products/view?id=409732, but I find it rather expensive.
+Luckily the protocol is well documented and publicly available.
 
-So I wrote some perl code to monitor the bus used by Velbus. I also wrote a small webservice that can be used to put commands on the bus.
-I also integrated the OpenHAB REST API in my code so updates are send in real time to OpenHAB.
+So I wrote 'velserver' to monitor the messages on the Velbus bus. I integrated the OpenHAB REST API in my code so changes and updates are forwarded in real time to OpenHAB.
+I also wrote a small webservice that can be used by OpenHAB or other software to put commands on the bus.
 
 # Features and other stuff
 ## How it works
 - written in perl
-- daemon that monitors the messages on the bus:
+- daemon (logger.pl) that monitors the messages on the bus:
    - all messages are logged in mysql (preferable) or built-in SQLite database (slower)
    - changes are forwarded to openHAB (temperature, buttons, dimmers, relays, counters, ...)
-- basic web interface and command utility line to:
+- basic web interface and command line utility line to:
    - scan the bus
    - get status and settings of the connected modules
-   - generate openHAB items file
+   - generate OpenHAB items file
    - put current date and time on the bus
 - web service
-   - used by openHAB (or other software) to poll for the status
-   - used by openHAB (or other software) to put commands on the bus to control the Velbus modules
+   - used by openHAB (or other software) to poll for the status of channels
+   - used by openHAB (or other software) to put commands on the bus to control the module channels
    - this can be implemented as an apache cgi-bin script (preferable) or via a built-in mini webserver
 
 ## What works / features:
@@ -50,7 +50,7 @@ I found some bugs in the code of Velbus.
 - Channel names are truncated to 15 characters. There is a new velbuslink software release for this issue.
 
 # Requirements: what do I need?
-- Linux server (also tested on Windows), can be cheap PI
+- Linux server (also tested on Windows), can be a cheap PI
 - Working [Velbus](http://www.velbus.eu/) setup
 - TCP server for velbus, see https://github.com/StefCoene/velserver/wiki/TCP-server-for-Velbus
 - mysql database (optional: you can use built-in SQLite database, but makes the scripts slower)
