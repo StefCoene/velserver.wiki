@@ -28,7 +28,7 @@ This is a daemon that should be running all the time. It uses the Velbus TCP ser
 
 The message is parsed and processed. Depending on the message, information is forwarded to OpenHAB and/or stored in persistent storage.
 
-# 4: webservice
+# 4: Web service
 Velserver provides a web service that can be used to query the status of channels and to send commands to the Velbus installation.
 
 ## 4a: apache cgi-bin
