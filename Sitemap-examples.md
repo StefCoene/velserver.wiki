@@ -7,20 +7,22 @@ A button is like switch except that there is no ON and OFF state. This can be fi
 when you define a button.
 
 # Temperature control
-It's for a touch display with address 31. It can switch the mode and/or set the temperature directly.
+This is an example for using  touch display with address 31 for temperature control. It can switch the heater/cooler mode, the mode and/or set the target temperature directly.
+When selecting the mode, the target temperature is configured based on the mode settings, but can manually be overruled.
 
 Relay channel 2 on address 23 is used to control the heater.
 
 >        Frame label="Heating" {
->           Switch   item=HeaterMode_31 mappings=[2=Day, 3=Night]
->           Setpoint item=HeaterTemperature_31 step=0.5 minValue=15 maxValue=30
+>           Switch   item=TemperatureMode_31 mappings=[2=Day, 3=Night]
+>           Switch   item=TemperatureCoHeMode_31 mappings=[0=Heating, 1=Cooling]
+>           Setpoint item=TemperatureTarget_31 step=0.5 minValue=15 maxValue=30
 >           Text     item=Temperature_31
 >           Text     item=Relay_23_02
 >        }
 
 # Temperature graphs
 If you add this to your velserver openhab.cfg config file:
-> GROUP_G_TEMPERATURE_ALL    = %^Temperature.+
+> GROUP_G_TEMPERATURE_ALL    = %^Temperature_.+
 
 The group TEMPERATURE_ALL will contain all Velbus temperatures.
 You can graph them if you include this in your OpenHAB sitemap.cfg:
