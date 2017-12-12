@@ -37,6 +37,11 @@ If you use this, then you need to set `BASE_URL = http://localhost/service` in `
 
 Also make sure the port (by default = 80) is not used by apache. So either sop or uninstall apache.
 
+To start webserver.pl at boot, you can add this to `/etc/rc.local` before the `exit 0`:
+> screen -d -m /home/velbus/velserver/bin/webserver.pl
+
+You can reconnect to the screen session with `screen -r`. For more information about screen, see http://www.pixelbeat.org/lkdb/screen.html
+
 ## Command commands.pl
 This is can be used to send commands to the bus.
 I use it for testing, but it can also used to trigger a scan or send the current date and time to the modules on the bus.
