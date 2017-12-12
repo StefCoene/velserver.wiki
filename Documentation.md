@@ -31,7 +31,11 @@ You can reconnect to the screen session with `screen -r`. For more information a
 When you run this, a mini webserver is started. This can replace the apache + cgi-bin modules.
 This can be handy if you want to run these scripts on windows since you only need perl with the default modules.
 
+It is also faster on a Pi because spawning a new process for each request takes some time if you use apache2 + cgi-bin. With webserver.pl, a thread is spawned and this is much faster.
+
 If you use this, then you need to set `BASE_URL = http://localhost/service` in `openHAB.cfg` (change localhost to the ip or name of the server where you run webserver.pl). This is the URL used by OpenHAB.
+
+Also make sure the port (by default = 80) is not used by apache. So either sop or uninstall apache.
 
 ## Command commands.pl
 This is can be used to send commands to the bus.
