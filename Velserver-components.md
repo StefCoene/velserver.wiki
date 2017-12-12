@@ -33,7 +33,8 @@ Velserver provides a web service that can be used to query the status of channel
 
 ## 4a: apache cgi-bin
 You can use apache for the web service by adding a cgi-bin.
-This is the fasted option.
+This is the fastest option if your server can handle it.
+For a PI, 4b is faster because spawning a command on each request is very costly.
 
 ## 4b: webserver.pl
 This is a daemon that can be run instead of apache. It can be used it you are running velserver on Windows and you don't want to install apache.
