@@ -128,5 +128,6 @@ If you change this, you also have to change the parameter `BASE_URL` in config f
 
 If you don't use webserver.pl but the apache cgi-bin, you can ignore this parameter.
 
-Example, if you use webserver.pl on port 81, set `BASE_URL` in `openHAB.cfg` to http://openhab:81/service
-Example, if you use apache + cgi-bin, set `BASE_URL` in `openHAB.cfg` to 
+Example, if you use webserver.pl on port 81, set `BASE_URL` in `openHAB.cfg` to `http://localhost:81/service`
+
+Example, if you use apache + cgi-bin, set `BASE_URL` in `openHAB.cfg` to `http://localhost/velserver/service.pl`
