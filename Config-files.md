@@ -50,6 +50,7 @@ I don't recommend enabling this. This will log all raw velbus messages to the My
 
 # openHAB.cfg
 > REST_URL = http://localhost:8080/rest/items
+
 This is the OpenHAB REST API url used by logger.pl to push changes on the bus to OpenHAB.
 
 > BASE_URL = http://localhost/velserver/service.pl
@@ -105,7 +106,9 @@ Group G_ALL
 ```
 
 > INCLUDE_ITEM_IN_NAME = yes
+
 > INCLUDE_MODULENAME_IN_NAME = yes
+
 These options are by default commented out.
 
 The name of the item is normally the name of the channel. With `INCLUDE_ITEM_IN_NAME`, the item name is included in the name. This can be handy of you are playing around with OpenHAB and rules to get the item name quickly.
@@ -113,6 +116,7 @@ The name of the item is normally the name of the channel. With `INCLUDE_ITEM_IN_
 The parameter `INCLUDE_MODULENAME_IN_NAME` can be set to include the name of the module in the name of the item. This can also be handy in some cases.
 
 # velbus.cfg
+
 > HOST = localhost
 
 > PORT = 3788
@@ -124,9 +128,11 @@ Parameters HOST and PORT can be used to define the server and port where velbus 
 This is the directory where the log files are created. This is relative to the directory where the scripts are installed.
 
 > ENABLE_RAWMESSAGE_LOGGING = true
+
 If you set this to true, the raw messages are logged to the log file raw.log in the log file directory.                                 
 
 # velserver.cfg
+
 > WEBSERVERPORT = 80
 
 This is the port used by webserver.pl, the built-in webserver.
