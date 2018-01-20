@@ -76,7 +76,7 @@ This determines the interval used by OpenHAB to poll for the status of the Velbu
 
 If you set this to 0, no polling this done. If you do this, I recommend to use `commands.pl` to push the status of the Velbus items regularly (every 15 minutes) or so to OpenHAB. In theory, every change should already be pushed, but then you miss the state of not-changed channels.
 
-## ITEM_FILE % GROUP_
+## ITEM_FILE & GROUP_
 ```
 ITEM_FILE = /etc/openhab2/items/velbus.items
 ```
