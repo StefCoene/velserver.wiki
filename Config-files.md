@@ -24,6 +24,7 @@ If this config file is not found, SQLite is used for persistent storage. This ha
 
 The scripts were original developed for MySQL as persistent storage, but currently, I use SQLite and this is fast and stable enough in my setup.
 
+## HOST, PORT, USER & PASS
 ```
 HOST = localhost
 ```
@@ -45,6 +46,7 @@ PASS = velbus
 ```
 This is the username and password used to connect to the database.
 
+## ENABLE_RAWMESSAGE_LOGGING
 ```
 ENABLE_RAWMESSAGE_LOGGING = true
 ```
@@ -53,11 +55,13 @@ I don't recommend enabling this. This will log all raw velbus messages to the My
 **2018-01-20**: I removed this option
 
 # etc/openHAB.cfg
+## REST_URL
 ```
 REST_URL = http://localhost:8080/rest/items
 ```
 This is the OpenHAB REST API url used by logger.pl to push changes on the bus to OpenHAB.
 
+## BASE_URL & POLLING
 ```
 BASE_URL = http://localhost/velserver/service.pl
 ```
@@ -72,6 +76,7 @@ This determines the interval used by OpenHAB to poll for the status of the Velbu
 
 If you set this to 0, no polling this done. If you do this, I recommend to use `commands.pl` to push the status of the Velbus items regularly (every 15 minutes) or so to OpenHAB. In theory, every change should already be pushed, but then you miss the state of not-changed channels.
 
+## ITEM_FILE % GROUP_
 ```
 ITEM_FILE = /etc/openhab2/items/velbus.items
 ```
@@ -113,6 +118,7 @@ Group G_COUNTERCURRENT_ALL
 Group G_ALL
 ```
 
+## INCLUDE_ITEM_IN_NAME & INCLUDE_MODULENAME_IN_NAME
 ```
 INCLUDE_ITEM_IN_NAME = yes
 INCLUDE_MODULENAME_IN_NAME = yes
@@ -124,23 +130,27 @@ The name of the item is normally the name of the channel. With `INCLUDE_ITEM_IN_
 The parameter `INCLUDE_MODULENAME_IN_NAME` can be set to include the name of the module in the name of the item. This can also be handy in some cases.
 
 # etc/velbus.cfg
+## HOST & PORT
 ```
 HOST = localhost
 PORT = 3788
 ```
 Parameters HOST and PORT can be used to define the server and port where velbus TCPIP daemon runs.
 
+## LOGDIR
 ```
 LOGDIR = log
 ```
 This is the directory where the log files are created. This is relative to the directory where the scripts are installed.
 
+## ENABLE_RAWMESSAGE_LOGGING
 ```
 ENABLE_RAWMESSAGE_LOGGING = true
 ```
 If you set this to true, the raw messages are logged to the log file raw.log in the log file directory.                                 
 
 # etc/velserver.cfg
+## WEBSERVERPORT
 ```
 WEBSERVERPORT = 80
 ```
