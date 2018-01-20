@@ -2,7 +2,7 @@
 These are the modules that are known to my scripts. I don't have all these modules in my installation (only the one with **tested**), but when checking the protocol files all these modules should be correctly detected.
 
 From all the tested modules, it's possible to query the module and the name of the channels.
-For 2 channel blind module VMB2BLE, I found a bug where the last part of the name of the second channel is wrong. Instead the last part of the name of the first channel is returned.
+For 2 channel blind module VMB2BLE, I found a bug where the last part of the name of the second channel is wrong. Instead the last part of the name of the first channel is returned. Just update the firmware to the latest version to get a fix.
 
 For the non-tested modules, the name detecting of modules and channels should work since these are standard messages. If you find a module that's not working, let me know.
 
