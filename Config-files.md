@@ -1,6 +1,8 @@
 # General
 Most of the config files are ready to use like they are found on GitHub.
 
+The values in these document are the default values for the variables.
+
 # apache-velserver.conf
 If you use apache cgi-bin for the web service, you have to include this file in your apache config file. If you choose to use webserver.pl instead, you can ignore this config file.
 
