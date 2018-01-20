@@ -53,10 +53,10 @@ This is a list of all modules:
 * 28 VMBGPOD: Touch panel with Oled display (**tested**)
 * 2D VMBGP4PIR: Four touch buttons with PIR detectormodule
 
-I recommend to configure the modules so they broadcast the temperature every minute.
-This broadcast will be picked up by velserver.
+I recommend to configure the modules so they broadcast the temperature every minute. You can use commands.pl to push this setting to each module in your installation.
+This broadcast will be picked up by logger.pl and logged.
 
-The type of the VMBGPOD module is 21 according to the protocol files. But my module is reporting type 28. So I think the protocol file is wrong. **Update**: protocol file is updated, type is 28.
+The type of the VMBGPOD module is 21 according to the protocol files. But my module is reporting type 28. So I think the protocol file is wrong. **Update**: protocol file is updated, type is 28 indeed.
 
 What works:
 * query and set the heater mode and so the temperature target
@@ -81,7 +81,7 @@ What works:
 * 2E VMB1BLS: 1 channel blind module
 
 What works:
-* dimmer up / down / stop
+* blind up / down / stop
 * query the position of the blind
 
 ## Relays
