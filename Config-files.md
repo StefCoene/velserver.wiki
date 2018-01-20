@@ -24,7 +24,7 @@ If this config file is not found, SQLite is used for persistent storage. This ha
 
 The scripts were original developed for MySQL as persistent storage, but currently, I use SQLite and this is fast and stable enough in my setup.
 
-## HOST, PORT, USER & PASS
+## HOST, PORT, NAME, USER & PASS
 ```
 HOST = localhost
 ```
