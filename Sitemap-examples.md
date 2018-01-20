@@ -4,7 +4,7 @@ These are some examples that can be used
 A button is like switch except that there is no ON and OFF state. This can be fixed in the sitemap with a mapping. Just add
 > mappings=[ON="Go!"]
 
-when you define a button.
+when you define a button. It will show the text `Go!` and when you tap on it, the Velbus button will receive a push message.
 
 # Temperature control
 This is an example for using  touch display with address 31 for temperature control. It can switch the heater/cooler mode, the mode and/or set the target temperature directly.
