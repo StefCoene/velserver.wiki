@@ -104,6 +104,14 @@ Group G_COUNTERCURRENT_ALL
 Group G_ALL
 ```
 
+> INCLUDE_ITEM_IN_NAME = yes
+> INCLUDE_MODULENAME_IN_NAME = yes
+These options are by default commented out.
+
+The name of the item is normally the name of the channel. With `INCLUDE_ITEM_IN_NAME`, the item name is included in the name. This can be handy of you are playing around with OpenHAB and rules to get the item name quickly.
+
+The parameter `INCLUDE_MODULENAME_IN_NAME` can be set to include the name of the module in the name of the item. This can also be handy in some cases.
+
 # velbus.cfg
 > HOST = localhost
 
