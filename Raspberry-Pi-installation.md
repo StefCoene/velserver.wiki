@@ -75,7 +75,7 @@ These groups are also defined in the config file of velserver and are used to gr
 >     chown www-data: /etc/openhab2/items/velbus.items
 
 * Install apache2 ad some extra modules we need:
->     apt-get install apache2 libdbi-perl libhttp-message-perl libwww-perl libdbd-mysql-perl libjson-perl libcgi-session-perl
+>     apt-get install apache2 libdbi-perl libhttp-message-perl libwww-perl libdbd-mysql-perl libjson-perl libcgi-session-perl libhash-merge-perl
 
 * Configure apache:
 >     ln -s /home/velbus/velserver/etc/apache-velserver.conf /etc/apache2/sites-enabled/001-apache-velserver.conf
